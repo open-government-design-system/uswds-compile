@@ -1,5 +1,5 @@
 {
-  "name": "@uswds/compile",
+  "name": "@ogds/compile",
   "version": "1.3.2",
   "description": "A Gulp-based compiler for USWDS Sass",
   "main": "gulpfile.js",
@@ -10,7 +10,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/uswds/uswds-compile.git"
+    "url": "git+https://github.com/open-government-design-system/uswds-compile.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "author": "USWDS Core team",
   "contributors": [
@@ -20,9 +23,9 @@
   ],
   "license": "SEE LICENSE IN LICENSE.md",
   "bugs": {
-    "url": "https://github.com/uswds/uswds-compile/issues"
+    "url": "https://github.com/open-government-design-system/uswds-compile/issues"
   },
-  "homepage": "https://github.com/uswds/uswds-compile#readme",
+  "homepage": "https://github.com/open-government-design-system/uswds-compile#readme",
   "dependencies": {
     "autoprefixer": "10.4.27",
     "gulp": "5.0.1",
