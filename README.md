@@ -10,10 +10,18 @@ Simple [Gulp 5](https://gulpjs.com/) functions for copying USWDS static assets a
 
 ## Installation
 
-Install `@uswds/compile` in the project root:
+Install `@ogds/compile` in the project root:
 
 ```bash
-npm install @uswds/compile --save-dev
+npm install @ogds/compile --save-dev
+```
+
+USWDS Compile uses `@ogds/uswds` if it's installed in your project, and falls back to `@uswds/uswds` if it isn't.
+
+To switch from `@uswds/compile` without changing your gulpfile, install this package under the existing name:
+
+```bash
+npm install @uswds/compile@npm:@ogds/compile --save-dev
 ```
 
 ## Usage
@@ -21,7 +29,7 @@ npm install @uswds/compile --save-dev
 ### Overview
 
 1. Create a `gulpfile.js` file in the project root that includes the following:
-   - Imported `@uswds/compile` package
+   - Imported `@ogds/compile` package
    - Any project path settings you wish to modify (see [Path settings](#path-settings), below)
    - Exports for the functions/tasks you need (see [Functions](#functions), below)
 1. In the terminal run `npx gulp [function]`
@@ -30,7 +38,7 @@ npm install @uswds/compile --save-dev
 
 Create a file called `gulpfile.js` at the root of your project (or use an existing Gulpfile if one already exists). It needs to do the following:
 
-- Import the `@uswds/compile` package
+- Import the `@ogds/compile` package
 - Set any project settings
 - Export the functions/tasks you need
 
@@ -39,7 +47,7 @@ Here's an example of how your `gulpfile.js` might look:
 ```js
 /* gulpfile.js */
 
-const uswds = require("@uswds/compile");
+const uswds = require("@ogds/compile");
 
 /**
  * USWDS version
@@ -68,7 +76,7 @@ exports.compile = uswds.compile;
 
 USWDS is changing its file structure and package naming convention starting with USWDS 3.0. Use the USWDS version key to compile properly with the version of USWDS you're using.
 
-**When migrating from USWDS 2.x to USWDS 3.x, simply update the value of `settings.version` to `3` once you've installed `@uswds/uswds` with npm.**
+**When migrating from USWDS 2.x to USWDS 3.x, simply update the value of `settings.version` to `3` once you've installed `@ogds/uswds` with npm.**
 
 | Setting            | Default | Description                                                                                                                             |
 | ------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -80,12 +88,12 @@ Use path settings to customize where USWDS Compile looks for USWDS source and ou
 
 | Setting                  | Default                                                                                            | Description                                                                                                                                                                   |
 | ------------------------ | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `paths.src.uswds`        | `2`: `"./node_modules/uswds/dist"`<br />`3`: `"./node_modules/@uswds"`                             | Source location of the `uswds` package                                                                                                                                        |
-| `paths.src.sass`         | `2`: `"./node_modules/uswds/dist/scss"`<br />`3`: `"./node_modules/@uswds/uswds/packages"`         | Source location of the USWDS Sass                                                                                                                                             |
-| `paths.src.theme`        | `2`: `"./node_modules/uswds/dist/scss/theme"`<br />`3`: `"./node_modules/@uswds/uswds/dist/theme"` | Source location of the USWDS theme files (Sass entry point and starter settings files)                                                                                        |
-| `paths.src.fonts`        | `2`: `"./node_modules/uswds/dist/fonts"`<br />`3`: `"./node_modules/@uswds/uswds/dist/fonts"`      | Source location of the USWDS fonts                                                                                                                                            |
-| `paths.src.img`          | `2`: `"./node_modules/uswds/dist/img"`<br />`3`: `"./node_modules/@uswds/uswds/dist/img"`          | Source location of the USWDS images                                                                                                                                           |
-| `paths.src.js`           | `2`: `"./node_modules/uswds/dist/js"`<br />`3`: `"./node_modules/@uswds/uswds/dist/js"`            | Source location of the USWDS compiled JavaScript files                                                                                                                        |
+| `paths.src.uswds`        | `2`: `"./node_modules/uswds/dist"`<br />`3`: `"./node_modules/@ogds"`                              | Source location of the `uswds` package                                                                                                                                        |
+| `paths.src.sass`         | `2`: `"./node_modules/uswds/dist/scss"`<br />`3`: `"./node_modules/@ogds/uswds/packages"`         | Source location of the USWDS Sass                                                                                                                                             |
+| `paths.src.theme`        | `2`: `"./node_modules/uswds/dist/scss/theme"`<br />`3`: `"./node_modules/@ogds/uswds/dist/theme"` | Source location of the USWDS theme files (Sass entry point and starter settings files)                                                                                        |
+| `paths.src.fonts`        | `2`: `"./node_modules/uswds/dist/fonts"`<br />`3`: `"./node_modules/@ogds/uswds/dist/fonts"`      | Source location of the USWDS fonts                                                                                                                                            |
+| `paths.src.img`          | `2`: `"./node_modules/uswds/dist/img"`<br />`3`: `"./node_modules/@ogds/uswds/dist/img"`          | Source location of the USWDS images                                                                                                                                           |
+| `paths.src.js`           | `2`: `"./node_modules/uswds/dist/js"`<br />`3`: `"./node_modules/@ogds/uswds/dist/js"`            | Source location of the USWDS compiled JavaScript files                                                                                                                        |
 | `paths.src.projectSass`  | `"./sass"`                                                                                         | Source location of any existing project Sass files outside of `paths.dist.theme`. The `watch` script will watch this directory for changes.                                   |
 | `paths.src.projectIcons` | `""`                                                                                               | Source location of any additional project icons to include in the icon sprite. (Use _only_ these project icons in the sprite by setting `sprite.projectIconsOnly` to `true`.) |
 | `paths.dist.theme`       | `"./sass"`                                                                                         | Project destination for theme files (Sass entry point and settings)                                                                                                           |

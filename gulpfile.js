@@ -15,6 +15,12 @@ const colors = {
   yellow: "\x1b[33m%s\x1b[0m",
 };
 
+// Prefer @ogds/uswds, but support projects that still install @uswds/uswds
+const v3Scopes = ["@ogds", "@uswds"];
+const v3Scope =
+  v3Scopes.find((scope) => fs.existsSync(`./node_modules/${scope}/uswds`)) ||
+  v3Scopes[0];
+
 /*
 ----------------------------------------
 SETTINGS
@@ -43,13 +49,13 @@ let settings = {
             js: "./node_modules/uswds/dist/js",
           },
           v3: {
-            uswds: "./node_modules/@uswds",
-            sass: "./node_modules/@uswds/uswds/packages",
-            theme: "./node_modules/@uswds/uswds/dist/theme",
-            fonts: "./node_modules/@uswds/uswds/dist/fonts",
-            img: "./node_modules/@uswds/uswds/dist/img",
-            js: "./node_modules/@uswds/uswds/dist/js",
-            components: "./node_modules/@uswds/uswds/dist/components",
+            uswds: `./node_modules/${v3Scope}`,
+            sass: `./node_modules/${v3Scope}/uswds/packages`,
+            theme: `./node_modules/${v3Scope}/uswds/dist/theme`,
+            fonts: `./node_modules/${v3Scope}/uswds/dist/fonts`,
+            img: `./node_modules/${v3Scope}/uswds/dist/img`,
+            js: `./node_modules/${v3Scope}/uswds/dist/js`,
+            components: `./node_modules/${v3Scope}/uswds/dist/components`,
           },
         },
       },
@@ -166,15 +172,20 @@ function logVersion() {
   return Promise.resolve("logged version");
 }
 
-function getUswdsVersion() {
-  let uswdsPackage = "uswds";
-  if (settings.version === 3) {
-    uswdsPackage = "@uswds/uswds";
+function resolveUswds() {
+  if (settings.version !== 3) {
+    return require.resolve("uswds");
   }
-  const packagePath = path.join(
-    path.dirname(require.resolve(uswdsPackage)),
-    "../../"
-  );
+  try {
+    return require.resolve(`${v3Scope}/uswds`);
+  } catch (error) {
+    const otherScope = v3Scopes.find((scope) => scope !== v3Scope);
+    return require.resolve(`${otherScope}/uswds`);
+  }
+}
+
+function getUswdsVersion() {
+  const packagePath = path.join(path.dirname(resolveUswds()), "../../");
   const version = require(`${packagePath}/package.json`).version;
   return version;
 }
@@ -215,6 +226,7 @@ function buildSass() {
       }).on("error", handleError)
     )
     .pipe(replace(/\buswds @version\b/g, `based on uswds v${pkg}`))
+    .pipe(replace(/^\uFEFF/, "")) // Sass adds a BOM to compressed CSS
     .pipe(postcss(buildSettings.plugins))
     .pipe(
       dest(paths.dist.css, {
